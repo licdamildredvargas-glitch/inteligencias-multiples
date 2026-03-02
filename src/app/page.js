@@ -11,7 +11,10 @@ import {
   IconBarChart,
   IconCalendar,
   IconInfinity,
+  IconDownload,
 } from "@/components/Icons";
+
+const PDF_FICHAS_URL = "/FICHAS DIDÁCTICAS PARA DESARROLLAR LAS INTELIGENCIAS MÚLTIPLES.pdf";
 
 export default function HomePage() {
   return (
@@ -29,44 +32,86 @@ export default function HomePage() {
         </div>
 
         <div className="container-custom relative z-10 py-16 md:py-20">
-          <div className="max-w-3xl">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full mb-6 md:mb-8 animate-fade-in-up">
-              <span className="w-2 h-2 bg-accent rounded-full"></span>
-              <span className="text-xs md:text-sm font-medium text-neutral-300 tracking-wide">
-                Teoría de Howard Gardner
-              </span>
+          <div className="flex items-center gap-8 lg:gap-12">
+            {/* Contenido principal */}
+            <div className="max-w-3xl flex-1">
+              {/* Logos en móvil - fila horizontal */}
+              <div className="flex items-center gap-3 mb-5 md:hidden animate-fade-in-up">
+                <img
+                  src="/logo-usac.png"
+                  alt="Universidad de San Carlos de Guatemala"
+                  className="h-10 w-auto object-contain drop-shadow-lg"
+                />
+                <img
+                  src="/logo-humanidades.png"
+                  alt="Facultad de Humanidades"
+                  className="h-10 w-auto object-contain drop-shadow-lg"
+                />
+              </div>
+
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full mb-6 md:mb-8 animate-fade-in-up">
+                <span className="w-2 h-2 bg-accent rounded-full"></span>
+                <span className="text-xs md:text-sm font-medium text-neutral-300 tracking-wide">
+                  Teoría de Howard Gardner
+                </span>
+              </div>
+
+              {/* Título */}
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-5 md:mb-6 animate-fade-in-up delay-100">
+                Descubre tus{" "}
+                <span className="text-accent">Inteligencias Múltiples</span>
+              </h1>
+
+              {/* Subtítulo */}
+              <p className="text-base sm:text-lg md:text-xl text-neutral-300 leading-relaxed mb-8 md:mb-10 max-w-2xl animate-fade-in-up delay-200">
+                Todos poseemos diferentes tipos de inteligencias. Conoce cuáles
+                son tus fortalezas y aprende a potenciar tu forma única de
+                aprender y relacionarte con el mundo.
+              </p>
+
+              {/* CTAs */}
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4 animate-fade-in-up delay-300">
+                <Link
+                  href="/test"
+                  className="btn-accent !text-sm md:!text-base !py-3.5 md:!py-4 !px-6 md:!px-8 justify-center"
+                >
+                  <IconClipboard size={18} />
+                  Realizar el Test
+                </Link>
+                <Link
+                  href="/inteligencias"
+                  className="inline-flex items-center justify-center gap-2 px-6 md:px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold text-white border-2 border-white/20 rounded-lg hover:bg-white/10 transition-all"
+                >
+                  Explorar las 8 Inteligencias
+                  <IconArrowRight size={18} />
+                </Link>
+                <a
+                  href={PDF_FICHAS_URL}
+                  download
+                  className="inline-flex items-center justify-center gap-2 px-6 md:px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold text-white border-2 border-accent/40 rounded-lg hover:bg-accent/20 transition-all bg-accent/10"
+                >
+                  <IconDownload size={18} />
+                  Descargar Fichas Didácticas
+                </a>
+              </div>
             </div>
 
-            {/* Título */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-5 md:mb-6 animate-fade-in-up delay-100">
-              Descubre tus{" "}
-              <span className="text-accent">Inteligencias Múltiples</span>
-            </h1>
-
-            {/* Subtítulo */}
-            <p className="text-base sm:text-lg md:text-xl text-neutral-300 leading-relaxed mb-8 md:mb-10 max-w-2xl animate-fade-in-up delay-200">
-              Todos poseemos diferentes tipos de inteligencias. Conoce cuáles
-              son tus fortalezas y aprende a potenciar tu forma única de
-              aprender y relacionarte con el mundo.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-3 md:gap-4 animate-fade-in-up delay-300">
-              <Link
-                href="/test"
-                className="btn-accent !text-sm md:!text-base !py-3.5 md:!py-4 !px-6 md:!px-8 justify-center"
-              >
-                <IconClipboard size={18} />
-                Realizar el Test
-              </Link>
-              <Link
-                href="/inteligencias"
-                className="inline-flex items-center justify-center gap-2 px-6 md:px-8 py-3.5 md:py-4 text-sm md:text-base font-semibold text-white border-2 border-white/20 rounded-lg hover:bg-white/10 transition-all"
-              >
-                Explorar las 8 Inteligencias
-                <IconArrowRight size={18} />
-              </Link>
+            {/* Logos institucionales - Desktop (lado derecho) */}
+            <div className="hidden md:flex flex-col items-center gap-6 flex-shrink-0 animate-fade-in-up delay-300">
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-5 flex flex-col items-center gap-5 border border-white/10">
+                <img
+                  src="/logo-usac.png"
+                  alt="Universidad de San Carlos de Guatemala"
+                  className="h-20 lg:h-24 w-auto object-contain drop-shadow-lg"
+                />
+                <div className="w-12 h-px bg-white/20"></div>
+                <img
+                  src="/logo-humanidades.png"
+                  alt="Facultad de Humanidades"
+                  className="h-20 lg:h-24 w-auto object-contain drop-shadow-lg"
+                />
+              </div>
             </div>
           </div>
 
@@ -210,13 +255,23 @@ export default function HomePage() {
                 Responde nuestro test de 80 preguntas y descubre tu perfil único
                 de inteligencias múltiples. Solo te tomará 15 minutos.
               </p>
-              <Link
-                href="/test"
-                className="btn-accent !text-sm md:!text-base !py-3.5 md:!py-4 !px-8 md:!px-10"
-              >
-                Iniciar el Test Ahora
-                <IconArrowRight size={18} />
-              </Link>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4">
+                <Link
+                  href="/test"
+                  className="btn-accent !text-sm md:!text-base !py-3.5 md:!py-4 !px-8 md:!px-10"
+                >
+                  Iniciar el Test Ahora
+                  <IconArrowRight size={18} />
+                </Link>
+                <a
+                  href={PDF_FICHAS_URL}
+                  download
+                  className="inline-flex items-center gap-2 px-8 md:px-10 py-3.5 md:py-4 text-sm md:text-base font-semibold text-white border-2 border-white/25 rounded-xl hover:bg-white/10 transition-all"
+                >
+                  <IconDownload size={18} />
+                  Descargar Fichas Didácticas
+                </a>
+              </div>
             </div>
           </div>
         </div>

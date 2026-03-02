@@ -15,7 +15,10 @@ import {
     IconPencil,
     IconCompass,
     IconClipboard,
+    IconDownload,
 } from "@/components/Icons";
+
+const PDF_FICHAS_URL = "/FICHAS DIDÁCTICAS PARA DESARROLLAR LAS INTELIGENCIAS MÚLTIPLES.pdf";
 
 export async function generateStaticParams() {
     return inteligencias.map((intel) => ({
@@ -558,14 +561,24 @@ function NewFormatContent({ intel }) {
                         <p className="text-white/70 text-sm md:text-base mb-6 max-w-md mx-auto">
                             Descubre cuál es tu tipo de inteligencia predominante con nuestro test interactivo.
                         </p>
-                        <Link
-                            href="/test"
-                            className="inline-flex items-center gap-2 px-8 py-3.5 bg-white rounded-xl font-semibold text-sm md:text-base transition-all hover:bg-neutral-50 hover:shadow-lg"
-                            style={{ color: intel.color }}
-                        >
-                            Realizar el Test
-                            <IconArrowRight size={18} />
-                        </Link>
+                        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <Link
+                                href="/test"
+                                className="inline-flex items-center gap-2 px-8 py-3.5 bg-white rounded-xl font-semibold text-sm md:text-base transition-all hover:bg-neutral-50 hover:shadow-lg"
+                                style={{ color: intel.color }}
+                            >
+                                Realizar el Test
+                                <IconArrowRight size={18} />
+                            </Link>
+                            <a
+                                href={PDF_FICHAS_URL}
+                                download
+                                className="inline-flex items-center gap-2 px-8 py-3.5 bg-white/15 border-2 border-white/30 rounded-xl font-semibold text-sm md:text-base text-white transition-all hover:bg-white/25"
+                            >
+                                <IconDownload size={18} />
+                                Descargar Fichas Didácticas
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -780,6 +793,27 @@ function LegacyFormatContent({ intel }) {
                             >
                                 Realizar el Test
                             </Link>
+                        </div>
+
+                        {/* CTA Descargar Fichas */}
+                        <div className="card border-t-4 text-center" style={{ borderTopColor: '#C9A84C' }}>
+                            <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-3">
+                                <IconDownload size={24} className="text-accent" />
+                            </div>
+                            <h3 className="font-bold text-lg mb-2 text-primary">
+                                Fichas Didácticas
+                            </h3>
+                            <p className="text-neutral-500 text-sm mb-4">
+                                Descarga material para desarrollar las inteligencias múltiples
+                            </p>
+                            <a
+                                href={PDF_FICHAS_URL}
+                                download
+                                className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-accent/10 text-accent font-semibold text-sm rounded-lg hover:bg-accent/20 transition-all"
+                            >
+                                <IconDownload size={16} />
+                                Descargar PDF
+                            </a>
                         </div>
                     </div>
                 </div>

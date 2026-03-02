@@ -50,6 +50,15 @@ export default function Footer() {
                                     </Link>
                                 </li>
                             ))}
+                            <li>
+                                <a
+                                    href="/FICHAS DIDÁCTICAS PARA DESARROLLAR LAS INTELIGENCIAS MÚLTIPLES.pdf"
+                                    download
+                                    className="text-sm text-accent-light hover:text-accent transition-colors flex items-center gap-1.5"
+                                >
+                                    Descargar Fichas Didácticas
+                                </a>
+                            </li>
                         </ul>
                     </div>
 

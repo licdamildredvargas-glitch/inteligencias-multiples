@@ -140,7 +140,7 @@ export default function TestClient() {
                                         "No hay límite de tiempo para contestar el test. No te ocupará más de 15 minutos.",
                                         "No hay respuestas correctas o erróneas. Será útil en la medida que seas sincero/a en tus respuestas.",
                                         "Indica hasta qué punto coincides con lo expresado en cada afirmación.",
-                                        "Por favor contesta a todos los ítems.",
+                                        "Por favor responde a todos los ítems.",
                                         "El test es confidencial y los resultados son solo para ti.",
                                     ].map((instruccion, i) => (
                                         <li key={i} className="flex items-start gap-3">
